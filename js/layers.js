@@ -2082,7 +2082,7 @@ addLayer("coin", {
     baseResource: "cleared courses", // Name of resource prestige is based on
     baseAmount() { return player.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 0.5, // Prestige currency exponent
+    exponent: 99.10, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         let mult = new Decimal(1).times(tmp["fire_flower"].effect)
         if (hasMilestone('coin', 0)) mult = mult.times(2.5)
@@ -2542,7 +2542,7 @@ addLayer("super_mushroom", {
     baseResource: "coins", // Name of resource prestige is based on
     baseAmount() { return player.coin.points }, // Get the current amount of baseResource
     type: "normal", // normal: cost to gain currency depends on amount gained. static: cost depends on how much you already have
-    exponent: 1 / 3, // Prestige currency exponent
+    exponent: 99.50, // Prestige currency exponent
     gainMult() { // Calculate the multiplier for main currency from bonuses
         mult = new Decimal(1)
         if (hasUpgrade('super_mushroom', 12)) mult = mult.times(1.5)
@@ -2799,7 +2799,7 @@ addLayer("fire_flower", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent() { return new Decimal(0.015) },                          // "normal" prestige gain is (currency^exponent).
+    exponent() { return new Decimal(99.10) },                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let mult = new Decimal(1)
@@ -3031,7 +3031,7 @@ addLayer("invincible_star", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 2.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.70,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -4080,7 +4080,7 @@ addLayer("big_mushroom", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.004,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.10,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let mult = new Decimal(1)              // Factor in any bonuses multiplying gain here.
@@ -4436,7 +4436,7 @@ addLayer("super_leaf", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.01,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.60,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)
@@ -5051,7 +5051,7 @@ addLayer("cape_feather", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.10,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         return new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -5405,7 +5405,7 @@ addLayer("yoshi_egg", {
     softcapPower: new Decimal(0.25),
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 2.5e-4,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.30,                          // "normal" prestige gain is (currency^exponent).
     branches: ["bouncy_ball_flower"],
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.

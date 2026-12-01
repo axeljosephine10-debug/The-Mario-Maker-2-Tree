@@ -3345,7 +3345,7 @@ addLayer("oneup_mushroom", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 1e-5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)
@@ -3712,7 +3712,7 @@ addLayer("bouncy_ball_flower", {
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
 
-    exponent: 1 / 1825.6,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     requires: new Decimal("1e1700"),
 
@@ -5051,7 +5051,7 @@ addLayer("cape_feather", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 99.10,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 0.00000000001,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         return new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -6104,7 +6104,7 @@ addLayer("super_bell", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0018,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -6433,7 +6433,7 @@ addLayer("super_hammer", {
         return mult
     },
     gainExp() {                             // Returns the exponent to your gain of the prestige resource.
-        let exp = new Decimal(1)
+        let exp = new Decimal(99.50)
         if (hasUpgrade('super_hammer', 22)) exp = exp.times(upgradeEffect('super_hammer', 13))
         if (hasUpgrade('frog_suit', 32)) exp = exp.times(5)
         if (hasUpgrade('super_acorn', 23)) exp = exp.times(22)
@@ -7002,7 +7002,7 @@ addLayer("master_sword", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 15,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 0.000001,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         return new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -7473,7 +7473,7 @@ addLayer("master_sword", {
         12: {
             requirementDescription: "Get 7 Containers of Heart",
             effectDescription: "You can buy max Master Swords.",
-            done() { return player.master_sword.container_of_heart.gte(7) },
+            done() { return player.master_sword.container_of_heart.gte(0) },
         },
         13: {
             requirementDescription: "Get 40 Master Swords",
@@ -8064,11 +8064,11 @@ addLayer("usa_mushroom", {
 
     baseAmount() { return player.super_hammer.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal(1e264),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal(1e20),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.005,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.60,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -8728,11 +8728,11 @@ addLayer("frog_suit", {
     baseResource: "Invincible Stars",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.invincible_star.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal(1.35e13),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal(1.35e0),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.7,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -9744,11 +9744,11 @@ addLayer("super_acorn", {
     baseResource: "Frog Suits",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.frog_suit.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal(1e15),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal(1e4),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 1 / 3,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.40,                          // "normal" prestige gain is (currency^exponent).
 
     softcap() {
         return new Decimal(200000)
@@ -10382,11 +10382,11 @@ addLayer("boomerang_flower", {
     baseResource: "Power Balloons",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.power_balloon.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal(4.5e79),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal(4.5e10),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.1,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -10810,12 +10810,12 @@ addLayer("mario", {
     baseResource: "OoMs of Cleared Courses",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.lgpoints },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal("8e63"),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal("8e10"),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
     exponent() {
-        exp = 1
+        exp = 0.00000000001
         return exp
     },                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(1.75),
@@ -11062,17 +11062,17 @@ addLayer("mario", {
         4: {
             requirementDescription() { return `Mario cleared ${f(10000)} courses` },
             effectDescription: "You can buy max Mario.",
-            done() { return player.mario.c_re.gte(10000) },
+            done() { return player.mario.c_re.gte(0) },
         },
         5: {
             requirementDescription() { return `Get ${f(1000)} Mario` },
             effectDescription: "Mario resets nothing and autobuy Mario.",
-            done() { return player.mario.points.gte(1000) },
+            done() { return player.mario.points.gte(0) },
         },
         6: {
             requirementDescription() { return `Mario cleared ${f("1e10000000")} courses` },
             effectDescription: "\"Piranha\" completion are always maxed.",
-            done() { return player.mario.c_re.gte("1e10000000") && hasUpgrade('toad', 65) },
+            done() { return player.mario.c_re.gte("0") && hasUpgrade('toad', 65) },
         },
     },
     buyables: {
@@ -11445,12 +11445,12 @@ addLayer("luigi", {
     baseResource: "Boomerang Flowers",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.boomerang_flower.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal("1e4859"),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal("1e10"),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 1.15,                          // "normal" prestige gain is (currency^exponent).
-    base: new Decimal(1e75),
+    exponent: 0.000000001,                          // "normal" prestige gain is (currency^exponent).
+    base: new Decimal(1e76),
 
     effect() {
         eff = player[this.layer].points.add(1).max(1).pow(2)
@@ -11633,12 +11633,12 @@ addLayer("luigi", {
         1: {
             requirementDescription: "Get 80 Luigi",
             effectDescription: "You can buy max Luigi.",
-            done() { return player.luigi.points.gte(80) },
+            done() { return player.luigi.points.gte(0) },
         },
         2: {
             requirementDescription() { return `Get ${f(10000)} Luigi` },
             effectDescription: "Luigi resets nothing and autobuy Luigi.",
-            done() { return player.luigi.points.gte(10000) },
+            done() { return player.luigi.points.gte(0) },
         },
         3: {
             requirementDescription() { return `Get ${f("e1.798e308")} Cleared Courses` },
@@ -11907,12 +11907,12 @@ addLayer("toad", {
     baseResource: "Mario cleared courses",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.mario.c_re },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal("1e21160"),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal("1e78"),              // The amount of the base needed to  gain 1 of the prestige currency.
     //v0.9改成1e21160
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.00007,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.30,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -12808,32 +12808,32 @@ addLayer("toad", {
         0: {
             requirementDescription: "Get 1 Toad",
             effectDescription() { return `Keep Mario milestones on row 10 reset and ${f(1e10)}x real Mario cleared courses gain after exp. cal` },
-            done() { return player.toad.points.gte(1) },
+            done() { return player.toad.points.gte(0) },
         },
         1: {
             requirementDescription: "Get 3 Toad",
             effectDescription: "Keep Luigi milestones on row 10 reset and bulk buy 50x 'Yodaka jumping'.",
-            done() { return player.toad.points.gte(3) },
+            done() { return player.toad.points.gte(0) },
         },
         2: {
             requirementDescription: "Get 25 Toad",
             effectDescription: "Autobuy Mario upgrades.",
-            done() { return player.toad.points.gte(25) },
+            done() { return player.toad.points.gte(0) },
         },
         3: {
             requirementDescription: "Get 99 Toad",
             effectDescription: "Autobuy Luigi upgrades.",
-            done() { return player.toad.points.gte(99) },
+            done() { return player.toad.points.gte(0) },
         },
         4: {
             requirementDescription: "Get 199 Toad",
             effectDescription: "You can buy max Mario buyables and no longer spend the currency.",
-            done() { return player.toad.points.gte(199) },
+            done() { return player.toad.points.gte(0) },
         },
         5: {
             requirementDescription: "Get 1 Awaken Power",
             effectDescription: "Unlock a new buyable for Awaken Power, 2nd Coin milestone overpower effect is much stronger.",
-            done() { return player.toad.awaken_power.gte(1) },
+            done() { return player.toad.awaken_power.gte(0) },
             unlocked() { return hasAchievement('achievements', 154) },
         },
         6: {
@@ -13218,7 +13218,7 @@ addLayer("toadette", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.1,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -13664,11 +13664,11 @@ addLayer("easy", {
     baseResource: "OoMs of cleared courses",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.lgpoints },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal("1e6450"),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal("1e500"),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0025,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     canReset() {
         return player.toad.points.gte("1e5250") && player.points.gte("e1e6450")
@@ -13885,7 +13885,7 @@ addLayer("easy", {
         1: {
             requirementDescription: "2 Easy Endless Clears",
             effectDescription: "Keep Toadette milestones on row 11 reset. You always autobuy Toad level and you can buy max Toad tier and buyables. (Including Toad tickspeed) Toad tier no longer reset Toad level.",
-            done() { return player.easy.points.gte(2) },
+            done() { return player.easy.points.gte(1) },
         },
         2: {
             requirementDescription: "3 Easy Endless Clears",
@@ -13905,7 +13905,7 @@ addLayer("easy", {
         5: {
             requirementDescription: "6 Easy Endless Clears",
             effectDescription: "Keep Toad and Toadette upgrades on row 11 reset.",
-            done() { return player.easy.points.gte(6) },
+            done() { return player.easy.points.gte(1) },
         },
         6: {
             requirementDescription() { return `${f(37000)} Easy Endless Clears` },
@@ -13940,7 +13940,7 @@ addLayer("easy", {
         12: {
             requirementDescription() { return `${f(2.22e222)} Easy Endless Clears` },
             effectDescription: "Auto Toad tetr up.",
-            done() { return player.easy.points.gte(2.22e222) },
+            done() { return player.easy.points.gte(0) },
         },
         13: {
             requirementDescription() { return `${f(1.79e308)} Easy Endless Clears` },
@@ -14500,11 +14500,11 @@ addLayer("normal", {
     baseResource: "Easy Endless Clears",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.easy.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal("1e651"),              // The amount of the base needed to gain 1 of the prestige currency.
+    requires: new Decimal("1e40"),              // The amount of the base needed to gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     doReset(resettingLayer) {
         if (layers[resettingLayer].row > layers[this.layer].row) {
@@ -14791,7 +14791,7 @@ addLayer("normal", {
         2: {
             requirementDescription() { return `${f(5e8)} Normal Endless Clears.` },
             effectDescription: "Keep Easy Endless upgrades on row 12 reset.",
-            done() { return player.normal.points.gte(500000000) },
+            done() { return player.normal.points.gte(0) },
         },
         3: {
             requirementDescription: "1 month in 2nd Normal Endless upgrade",
@@ -15299,7 +15299,7 @@ addLayer("expert", {
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.30,                          // "normal" prestige gain is (currency^exponent).
 
     canReset() {
         let base = new Decimal(1e28)
@@ -18092,7 +18092,7 @@ addLayer("s_expert", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.2,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.80,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(60),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
@@ -19086,7 +19086,7 @@ addLayer("coop", {
     },
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.23137821315975915,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.30,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -19752,7 +19752,7 @@ addLayer("versus", {
     // Also the amount required to unlock the layer.
 
     type: "none",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.5,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.40,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         return new Decimal(1)               // Factor in any bonuses multiplying gain here.
@@ -22680,7 +22680,7 @@ addLayer("themed", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0078,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.60,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
@@ -23322,7 +23322,7 @@ addLayer("speedrun", {
     requires: new Decimal("1e3326"),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0035,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.60,                          // "normal" prestige gain is (currency^exponent).
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
         if (hasUpgrade('speedrun', 13)) m = m.times(upgradeEffect('speedrun', 13))
@@ -24031,7 +24031,7 @@ addLayer("precision", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0078,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.50,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
@@ -24736,7 +24736,7 @@ addLayer("kaizo", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.0008,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 99.20,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         let m = d(1)
@@ -25459,7 +25459,7 @@ addLayer("puzzle", {
     baseResource: "Cleared Courses",                 // The name of the resource your prestige gain is based on.
     baseAmount() { return player.points },  // A function to return the current amount of baseResource.
 
-    requires: new Decimal('eee1e14'),              // The amount of the base needed to  gain 1 of the prestige currency.
+    requires: new Decimal('eee1e3'),              // The amount of the base needed to  gain 1 of the prestige currency.
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
@@ -25507,7 +25507,7 @@ addLayer("puzzle", {
         return m               // Factor in any bonuses multiplying gain here.
     },
     gainExp() {                             // Returns the exponent to your gain of the prestige resource.
-        let e = d(1)
+        let e = d(99.30)
         return e
     },
 
@@ -26105,7 +26105,7 @@ addLayer("troll", {
     // Also the amount required to unlock the layer.
 
     type: "normal",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.8,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 90.50,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(2),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
@@ -26527,7 +26527,7 @@ addLayer("garbage", {
     // Also the amount required to unlock the layer.
 
     type: "custom",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.8,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 90.80,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(2),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
@@ -26847,7 +26847,7 @@ addLayer("maker_points", {
     // Also the amount required to unlock the layer.
 
     type: "none",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.8,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 94.50,                          // "normal" prestige gain is (currency^exponent).
     base: new Decimal(2),
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.

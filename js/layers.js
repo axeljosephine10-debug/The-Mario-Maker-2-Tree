@@ -3031,7 +3031,7 @@ addLayer("invincible_star", {
     // Also the amount required to unlock the layer.
 
     type: "static",                         // Determines the formula used for calculating prestige currency.
-    exponent: 0.00001,                          // "normal" prestige gain is (currency^exponent).
+    exponent: 150.55,                          // "normal" prestige gain is (currency^exponent).
 
     gainMult() {                            // Returns your multiplier to your gain of the prestige resource.
         mult = new Decimal(1)               // Factor in any bonuses multiplying gain here.
